@@ -13,7 +13,16 @@ export function Hero() {
   ];
   return (
     <section className="relative min-h-[100svh] flex items-center overflow-hidden">
-      <img src={hero} alt="Dubai skyline at golden hour" width={1920} height={1080} className="absolute inset-0 w-full h-full object-cover" />
+      <img
+        src={hero}
+        alt="Dubai skyline at golden hour"
+        width={1920}
+        height={1080}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-gradient-to-b from-[var(--navy)]/55 via-[var(--navy)]/45 to-[var(--navy)]/90" />
       <div className="absolute inset-0 bg-gradient-to-r from-[var(--navy)]/70 via-transparent rtl:from-transparent rtl:to-[var(--navy)]/70" />
 

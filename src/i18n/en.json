@@ -1,0 +1,83 @@
+{
+  "brand": { "name": "Mahmood Haghzadeh", "subname": "Dubai Real Estate Consultant", "slogan": "Dubai real estate advisory for Persian-speaking buyers and investors." },
+  "nav": { "home": "Home", "services": "Services", "projects": "Projects", "blog": "Blog", "about": "About", "contact": "Contact", "book": "Book Consultation" },
+  "cta": { "book": "Book a Consultation", "whatsapp": "Get Details on WhatsApp", "viewProjects": "View Featured Projects", "viewAll": "View All Projects", "learnMore": "Learn More", "seeMore": "See More Services", "findPath": "Find My Investment Path", "checkResidency": "Check My Residency Options", "consult": "Book WhatsApp Consultation" },
+  "hero": {
+    "headline": "Buy, Invest, and Build Your Future in Dubai Real Estate",
+    "sub": "Persian-speaking real estate consultation for luxury properties, off-plan projects, investment opportunities, and UAE residency through property.",
+    "stat1": "Top Seller 2024–2025", "stat2": "Based in Dubai", "stat3": "Premium Developers", "stat4": "FA / EN / AR Support"
+  },
+  "trust": {
+    "title": "Why clients work with Mahmood",
+    "sub": "A clear advisory process, not a sales pitch.",
+    "c1": "Top Seller 2024–2025", "c1s": "Recognized performance",
+    "c2": "Dubai-based consultant", "c2s": "Sheikh Zayed Road",
+    "c3": "Premium developer access", "c3s": "EMAAR, SOBHA, MERAAS",
+    "c4": "Multilingual advisory", "c4s": "Persian / English / Arabic"
+  },
+  "problem": {
+    "title": "Not every Dubai property is the right investment for every buyer.",
+    "sub": "Without the right guidance, the wrong area, weak developer, or unsuitable payment plan can reduce your investment value.",
+    "c1": "Wrong area selection", "c1s": "Areas suited to lifestyle, not investment goals.",
+    "c2": "Weak developer", "c2s": "Risk of delays, quality, and delivery issues.",
+    "c3": "Poor payment plan", "c3s": "Plans that don't match cashflow.",
+    "c4": "Legal & residency confusion", "c4s": "Unclear eligibility and process.",
+    "c5": "Buying from ads only", "c5s": "Without personalized comparison."
+  },
+  "services": {
+    "title": "Services", "sub": "End-to-end advisory across Dubai's premium property market.",
+    "s1t": "Buying Apartments in Dubai", "s1d": "Choose the right apartment by budget, location, and investment goal.",
+    "s2t": "Luxury Villas & Penthouses", "s2d": "Advisory for waterfront villas, penthouses, and signature homes.",
+    "s3t": "Off-Plan Investment Projects", "s3d": "Pre-launch and under-construction projects with flexible payment plans.",
+    "s4t": "Ready Properties", "s4d": "Move-in ready homes for living, renting, or immediate use.",
+    "s5t": "Commercial Offices", "s5d": "Offices and business units on Sheikh Zayed Road and key zones.",
+    "s6t": "UAE Residency Through Property", "s6d": "Eligibility review and advisory for residency planning via property."
+  },
+  "projects": {
+    "title": "Featured Projects", "sub": "A curated selection across Dubai's most active communities.",
+    "all": "All", "apartment": "Apartment", "villa": "Villa", "offplan": "Off-Plan", "ready": "Ready", "commercial": "Commercial", "luxury": "Luxury",
+    "from": "Starting from", "plan": "Payment plan", "developer": "Developer", "location": "Location"
+  },
+  "paths": {
+    "title": "Investment Paths", "sub": "Choose by budget and goal — get a personalized shortlist.",
+    "p1t": "Under 1M AED", "p1d": "Entry investments and starter apartments.",
+    "p2t": "1M – 2.5M AED", "p2d": "Strong rental-yield apartments and small villas.",
+    "p3t": "2.5M – 5M AED", "p3d": "Premium apartments and family villas.",
+    "p4t": "5M+ AED", "p4d": "Signature villas, penthouses, branded residences.",
+    "p5t": "Luxury Villa Buyers", "p5d": "Palm, Emirates Hills, District One.",
+    "p6t": "Commercial Investors", "p6d": "Offices, retail, mixed-use opportunities."
+  },
+  "residency": {
+    "title": "Residency Through Property",
+    "sub": "Property purchase may support UAE residency depending on eligibility and current regulations. Get advisory before you buy.",
+    "c1t": "Property purchase guidance", "c1d": "Choose properties aligned with residency goals.",
+    "c2t": "Residency eligibility review", "c2d": "Understand your options based on budget and profile.",
+    "c3t": "End-to-end advisory", "c3d": "Selection, reservation, handover, and next steps."
+  },
+  "process": {
+    "title": "How it works", "sub": "A five-step advisory process from goal to handover.",
+    "s1": "Share your goal and budget",
+    "s2": "Get a personalized shortlist",
+    "s3": "Compare projects and payment plans",
+    "s4": "Visit or review property details remotely",
+    "s5": "Reserve, buy, and follow through to handover"
+  },
+  "testimonials": { "title": "What clients say", "sub": "Persian, Arabic, and English-speaking buyers." },
+  "faq": { "title": "Frequently Asked Questions", "sub": "Common questions about buying property in Dubai." },
+  "finalCta": { "headline": "Before choosing a project, clarify your goal.", "sub": "Send your budget and goal — receive suitable options.", "btn": "Book a WhatsApp Consultation" },
+  "footer": { "rights": "All rights reserved.", "contact": "Contact", "explore": "Explore", "follow": "Follow", "about": "About" },
+  "about": {
+    "title": "About Mahmood Haghzadeh",
+    "sub": "Dubai-based real estate consultant focused on Persian-speaking buyers and investors.",
+    "p1": "Mahmood Haghzadeh is a Dubai-based real estate consultant working with buyers, investors, and families interested in Dubai property. Based around Sheikh Zayed Road and associated with Grand Vision Real Estate LLC.",
+    "p2": "His advisory approach starts with understanding the buyer's goal first — investment return, residency planning, lifestyle, rental income, commercial use, or luxury ownership — then comparing areas, developers, payment plans, and project types before choosing."
+  },
+  "contact": {
+    "title": "Contact", "sub": "Send your budget and goal to receive suitable Dubai property options.",
+    "name": "Full Name", "phone": "WhatsApp Number", "lang": "Preferred Language", "budget": "Budget Range", "goal": "Purchase Goal", "timeline": "Timeline", "message": "Message",
+    "goalInvest": "Investment", "goalLive": "Living", "goalResidency": "Residency", "goalCommercial": "Commercial", "goalLuxury": "Luxury",
+    "timeNow": "Immediate", "time13": "1–3 Months", "time36": "3–6 Months", "timeLater": "Later",
+    "submit": "Send via WhatsApp", "location": "Sheikh Zayed Road, Dubai, UAE"
+  },
+  "blog": { "title": "Insights & Guides", "sub": "Dubai real estate, residency, and investment guides." }
+}

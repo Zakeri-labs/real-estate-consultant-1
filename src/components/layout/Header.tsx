@@ -40,7 +40,7 @@ export function Header() {
       >
         <div className="mx-auto max-w-7xl px-4 md:px-8 flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-3 group">
-            <img src={logo} alt="MH" className="size-9 md:size-10" width={40} height={40} />
+            <img src={logo} alt="MH" className="size-9 md:size-10" width={40} height={40} loading="eager" fetchPriority="high" decoding="async" />
             <div className="leading-tight">
               <div className={`text-sm md:text-base font-semibold ${transparent ? "text-white" : "text-foreground"}`}>{t("brand.name")}</div>
               <div className={`text-[10px] md:text-xs ${transparent ? "text-white/70" : "text-muted-foreground"}`}>{t("brand.subname")}</div>
@@ -79,7 +79,7 @@ export function Header() {
         <div className={`absolute inset-0 bg-[var(--navy)]/70 backdrop-blur-sm transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpen(false)} />
         <aside className={`absolute top-0 end-0 h-full w-[82%] max-w-sm bg-card shadow-elevated transition-transform duration-300 ${open ? "translate-x-0" : "rtl:-translate-x-full ltr:translate-x-full"}`}>
           <div className="flex items-center justify-between px-5 h-16 border-b border-border">
-            <div className="flex items-center gap-2"><img src={logo} alt="MH" className="size-8" width={32} height={32} /><span className="font-semibold">{t("brand.name")}</span></div>
+            <div className="flex items-center gap-2"><img src={logo} alt="MH" className="size-8" width={32} height={32} decoding="async" /><span className="font-semibold">{t("brand.name")}</span></div>
             <button onClick={() => setOpen(false)} aria-label="Close"><X className="size-6" /></button>
           </div>
           <nav className="flex flex-col p-5 gap-1">

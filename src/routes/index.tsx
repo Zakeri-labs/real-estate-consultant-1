@@ -1,26 +1,63 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/home/Hero";
+import { Trust } from "@/components/home/Trust";
+import { Problem } from "@/components/home/Problem";
+import { Services } from "@/components/home/Services";
+import { Projects } from "@/components/home/Projects";
+import { Paths } from "@/components/home/Paths";
+import { Residency } from "@/components/home/Residency";
+import { Process } from "@/components/home/Process";
+import { Testimonials } from "@/components/home/Testimonials";
+import { FAQ } from "@/components/home/FAQ";
+import { FinalCTA } from "@/components/home/FinalCTA";
+import { InteractiveBackground } from "@/components/shared/InteractiveBackground";
+import { FAQS } from "@/data/faqs";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Dubai Real Estate Consultant — Mahmood Haghzadeh" },
+      { name: "description", content: "Buy, invest, and build your future in Dubai real estate. Persian-speaking advisory for luxury, off-plan, ready properties, and UAE residency." },
+      { property: "og:title", content: "Dubai Real Estate Consultant — Mahmood Haghzadeh" },
+      { property: "og:description", content: "Persian-speaking real estate advisory in Dubai." },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQS.map(f => ({
+          "@type": "Question",
+          name: f.en.q,
+          acceptedAnswer: { "@type": "Answer", text: f.en.a },
+        })),
+      }),
+    }],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <div className="relative">
+        <InteractiveBackground />
+        <div className="relative">
+          <Trust />
+          <Problem />
+          <Services />
+          <Projects />
+          <Paths />
+          <Residency />
+          <Process />
+          <Testimonials />
+          <FAQ />
+          <FinalCTA />
+        </div>
+      </div>
+    </>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }

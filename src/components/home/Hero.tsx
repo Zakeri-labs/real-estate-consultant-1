@@ -40,7 +40,7 @@ export function Hero() {
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05]">
             {t("hero.headline")}
           </h1>
-          <p className="mt-6 text-base md:text-lg text-white/85 max-w-xl leading-relaxed">{t("hero.sub")}</p>
+          <p className="mt-6 text-base md:text-lg text-white/85 max-w-[220px] md:max-w-xl leading-relaxed">{t("hero.sub")}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-gradient-gold text-[var(--navy)] px-7 py-3.5 text-sm font-semibold shadow-gold hover:scale-[1.03] transition">
               {t("cta.book")} <ArrowRight className="size-4 rtl-flip" />

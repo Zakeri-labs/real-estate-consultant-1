@@ -43,9 +43,9 @@ function Home() {
   return (
     <>
       <Hero />
-      <div className="relative">
+      <div className="relative z-10">
         <InteractiveBackground />
-        <div className="relative">
+        <div className="relative min-h-[500vh]">
           <Trust />
           <Problem />
           <Services />

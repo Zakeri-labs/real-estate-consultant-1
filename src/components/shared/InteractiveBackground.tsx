@@ -33,7 +33,7 @@ export function InteractiveBackground() {
 
     const init = () => {
       dots.length = 0;
-      const count = Math.min(80, Math.max(24, Math.floor((w * h) / 22000)));
+      const count = Math.min(140, Math.max(50, Math.floor((w * h) / 12000)));
       for (let i = 0; i < count; i++) {
         dots.push({
           x: Math.random() * w,
@@ -88,7 +88,7 @@ export function InteractiveBackground() {
           d.x += (dx / dist) * 0.65;
           d.y += (dy / dist) * 0.65;
         }
-        ctx.fillStyle = "hsla(42, 100%, 38%, 0.92)";
+        ctx.fillStyle = "hsla(32, 100%, 39%, 1.00)";
         ctx.beginPath();
         ctx.arc(d.x, d.y, 1.4, 0, Math.PI * 2);
         ctx.fill();
@@ -102,7 +102,7 @@ export function InteractiveBackground() {
           const distSq = dx * dx + dy * dy;
           if (distSq < 12100) {
             const d = Math.sqrt(distSq);
-            ctx.strokeStyle = `rgba(201, 169, 97, ${0.4 * (1 - d / 110)})`;
+            ctx.strokeStyle = `rgba(201, 169, 97, ${1 * (1 - d / 110)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -154,9 +154,10 @@ export function InteractiveBackground() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden
     >
-      <div className="sticky top-0 h-svh w-full">
-        <canvas ref={canvasRef} className="h-full w-full opacity-90" />
-      </div>
+      <canvas
+  ref={canvasRef}
+  className="absolute inset-0 w-full h-full opacity-90"
+/>
     </div>
   );
 }

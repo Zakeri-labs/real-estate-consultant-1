@@ -36,7 +36,12 @@ export function Projects() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {list.map((p, i) => (
             <Reveal key={p.id} delay={i * 60}>
-              <div className="group rounded-2xl overflow-hidden glass-dark hover:shadow-gold transition h-full flex flex-col">
+              <a
+                href={p.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl overflow-hidden glass-dark hover:shadow-gold transition h-full flex flex-col cursor-pointer"
+              >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={p.image} alt={p.name} loading="lazy" width={1024} height={768} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
                   <div className="absolute top-3 end-3 rounded-full bg-[var(--gold)]/95 text-[var(--navy)] text-[10px] px-3 py-1 font-semibold uppercase tracking-wider">{p.developer}</div>
@@ -48,11 +53,17 @@ export function Projects() {
                     <div><div className="text-white/50 uppercase tracking-wider text-[10px]">{t("projects.from")}</div><div className="text-[var(--gold)] font-semibold mt-1">{p.price}</div></div>
                     <div><div className="text-white/50 uppercase tracking-wider text-[10px]">{t("projects.plan")}</div><div className="text-white/90 mt-1">{p.plan}</div></div>
                   </div>
-                  <a href={waLink(`Hello, please send details for ${p.name} (${p.location})`)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-[var(--navy)] px-4 py-2.5 text-xs font-semibold hover:scale-[1.02] transition">
+                  <a
+                    href={waLink(`Hello, please send details for ${p.name} (${p.location})`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-[var(--navy)] px-4 py-2.5 text-xs font-semibold hover:scale-[1.02] transition"
+                  >
                     <MessageCircle className="size-4" /> {t("cta.whatsapp")}
                   </a>
                 </div>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>

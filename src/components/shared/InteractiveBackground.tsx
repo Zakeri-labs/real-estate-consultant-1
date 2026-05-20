@@ -88,7 +88,7 @@ export function InteractiveBackground() {
           d.x += (dx / dist) * 0.65;
           d.y += (dy / dist) * 0.65;
         }
-        ctx.fillStyle = "rgba(201, 169, 97, 0.55)";
+        ctx.fillStyle = "hsla(42, 100%, 38%, 0.92)";
         ctx.beginPath();
         ctx.arc(d.x, d.y, 1.4, 0, Math.PI * 2);
         ctx.fill();
@@ -102,7 +102,7 @@ export function InteractiveBackground() {
           const distSq = dx * dx + dy * dy;
           if (distSq < 12100) {
             const d = Math.sqrt(distSq);
-            ctx.strokeStyle = `rgba(34, 50, 90, ${0.12 * (1 - d / 110)})`;
+            ctx.strokeStyle = `rgba(201, 169, 97, ${0.4 * (1 - d / 110)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -155,7 +155,7 @@ export function InteractiveBackground() {
       aria-hidden
     >
       <div className="sticky top-0 h-svh w-full">
-        <canvas ref={canvasRef} className="h-full w-full opacity-60" />
+        <canvas ref={canvasRef} className="h-full w-full opacity-90" />
       </div>
     </div>
   );

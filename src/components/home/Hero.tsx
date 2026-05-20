@@ -2,9 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Award, MapPin, Building2, Languages } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 import hero from "@/assets/hero-dubai.jpg";
+import heroDubaiRTL from "@/assets/hero-dubai-rtl.jpg";
 
 export function Hero() {
   const { t } = useI18n();
+
+  const isRTL = document.documentElement.dir === "rtl";
+
   const stats = [
     { icon: Award, label: t("hero.stat1") },
     { icon: MapPin, label: t("hero.stat2") },
@@ -14,7 +18,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[100svh] flex items-center overflow-hidden">
       <img
-        src={hero}
+        src={isRTL ? heroDubaiRTL : hero}
         alt="Dubai skyline at golden hour"
         width={1920}
         height={1080}

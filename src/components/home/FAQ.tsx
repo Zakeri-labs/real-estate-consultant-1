@@ -8,7 +8,7 @@ export function FAQ() {
   const { t, lang } = useI18n();
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="py-20 md:py-28 bg-gradient-sand">
+    <section className="py-20 md:py-28 bg-transparent">
       <div className="mx-auto max-w-3xl px-6">
         <SectionHeading eyebrow="FAQ" title={t("faq.title")} sub={t("faq.sub")} />
         <div className="space-y-3">

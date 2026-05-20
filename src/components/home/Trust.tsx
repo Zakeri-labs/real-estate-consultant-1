@@ -19,7 +19,7 @@ export function Trust() {
     <section className="relative py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading eyebrow="Trusted advisory" title={t("trust.title")} sub={t("trust.sub")} />
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="grid lg:grid-cols-[1.2fr_0.6fr] gap-16 items-center">
           <Reveal>
   <div className="relative aspect-[4/5] md:aspect-[5/6] rounded-3xl overflow-hidden shadow-elevated group">
 
@@ -67,11 +67,11 @@ export function Trust() {
 
   </div>
 </Reveal>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="flex flex-col gap-4">
             {cards.map((c, i) => (
               <Reveal key={i} delay={i * 80}>
-                <div className="glass rounded-2xl p-6 shadow-glass hover:shadow-elevated transition">
-                  <c.icon className="size-7 text-[var(--gold)] mb-4" />
+                <div className="rounded-2xl px-4 py-3 border border-white/20 bg-white/10 backdrop-blur-xl shadow-2xl hover:bg-white/15 transition-all duration-300 text-center">
+                  <c.icon className="size-7 text-[var(--gold)] mb-4 mx-auto" />
                   <div className="text-3xl font-semibold text-foreground"><StatCounter to={c.num} suffix={c.suffix} /></div>
                   <div className="mt-2 font-medium text-foreground text-sm">{c.t}</div>
                   <div className="text-xs text-muted-foreground mt-1">{c.s}</div>

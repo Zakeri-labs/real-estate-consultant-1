@@ -1,4 +1,5 @@
 import { Award, MapPin, Building2, Languages, Play } from "lucide-react";
+import { useState } from "react";
 import { useI18n } from "@/i18n/context";
 import { StatCounter } from "@/components/shared/StatCounter";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -7,6 +8,7 @@ import portrait from "@/assets/mahmood-portrait.jpg";
 
 export function Trust() {
   const { t } = useI18n();
+   const [playVideo, setPlayVideo] = useState(false);
   const cards = [
     { icon: Award, t: t("trust.c1"), s: t("trust.c1s"), num: 2025, suffix: "" },
     { icon: MapPin, t: t("trust.c2"), s: t("trust.c2s"), num: 100, suffix: "%" },
@@ -19,20 +21,52 @@ export function Trust() {
         <SectionHeading eyebrow="Trusted advisory" title={t("trust.title")} sub={t("trust.sub")} />
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <Reveal>
-            <div className="relative aspect-[4/5] md:aspect-[5/6] rounded-3xl overflow-hidden shadow-elevated group">
-              <img src={portrait} alt="Mahmood Haghzadeh" loading="lazy" width={1024} height={1024} className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--navy)]/80 via-transparent" />
-              <button aria-label="Play video" className="absolute inset-0 flex items-center justify-center">
-                <span className="flex items-center justify-center size-20 rounded-full bg-white/90 backdrop-blur shadow-elevated group-hover:scale-110 transition">
-                  <Play className="size-7 text-[var(--navy)] ms-1" fill="currentColor" />
-                </span>
-              </button>
-              <div className="absolute bottom-0 inset-x-0 p-6 text-white">
-                <div className="text-xs text-[var(--gold)] uppercase tracking-wider mb-1">Mahmood Haghzadeh</div>
-                <div className="text-lg font-semibold">{t("brand.subname")}</div>
-              </div>
-            </div>
-          </Reveal>
+  <div className="relative aspect-[4/5] md:aspect-[5/6] rounded-3xl overflow-hidden shadow-elevated group">
+
+    {!playVideo ? (
+      <>
+        <img
+          src={portrait}
+          alt="Mahmood Haghzadeh"
+          loading="lazy"
+          width={1024}
+          height={1024}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--navy)]/80 via-transparent" />
+
+        <button
+          aria-label="Play video"
+          onClick={() => setPlayVideo(true)}
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <span className="flex items-center justify-center size-20 rounded-full bg-white/90 backdrop-blur shadow-elevated group-hover:scale-110 transition">
+            <Play className="size-7 text-[var(--navy)] ms-1" fill="currentColor" />
+          </span>
+        </button>
+
+        <div className="absolute bottom-0 inset-x-0 p-6 text-white">
+          <div className="text-xs text-[var(--gold)] uppercase tracking-wider mb-1">
+            Mahmood Haghzadeh
+          </div>
+          <div className="text-lg font-semibold">
+            {t("brand.subname")}
+          </div>
+        </div>
+      </>
+    ) : (
+      <video
+        controls
+        autoPlay
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/video/intro.mp4" type="video/mp4" />
+      </video>
+    )}
+
+  </div>
+</Reveal>
           <div className="grid sm:grid-cols-2 gap-5">
             {cards.map((c, i) => (
               <Reveal key={i} delay={i * 80}>

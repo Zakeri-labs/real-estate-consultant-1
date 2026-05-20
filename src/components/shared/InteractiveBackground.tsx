@@ -24,8 +24,9 @@ export function InteractiveBackground() {
 
     const resize = () => {
       dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
+      // Cap to viewport size — prevents allocating a canvas buffer as tall as all sections
+      w = window.innerWidth;
+      h = window.innerHeight;
       canvas.width = Math.max(1, Math.floor(w * dpr));
       canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -33,7 +34,8 @@ export function InteractiveBackground() {
 
     const init = () => {
       dots.length = 0;
-      const count = Math.min(180, Math.max(90, Math.floor((w * h) / 11000)));
+      // Cap at 60 dots — O(n²) line pass is 60*59/2 = 1,770 iters vs 180*179/2 = 16,110
+      const count = Math.min(60, Math.max(30, Math.floor((w * h) / 12000)));
       for (let i = 0; i < count; i++) {
         dots.push({
           x: Math.random() * w,
@@ -45,9 +47,8 @@ export function InteractiveBackground() {
     };
 
     const onMove = (e: MouseEvent) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
     };
 
     const onLeave = () => {
@@ -75,6 +76,10 @@ export function InteractiveBackground() {
       if (!active) return;
 
       ctx.clearRect(0, 0, w, h);
+
+      // Update positions and draw all dots in one batched path
+      ctx.fillStyle = "hsla(32, 100%, 39%, 1.00)";
+      ctx.beginPath();
       for (const d of dots) {
         d.x += d.vx;
         d.y += d.vy;
@@ -88,29 +93,29 @@ export function InteractiveBackground() {
           d.x += (dx / dist) * 2.8;
           d.y += (dy / dist) * 2.8;
         }
-        ctx.fillStyle = "hsla(32, 100%, 39%, 1.00)";
-        ctx.beginPath();
+        // moveTo start-of-arc prevents a line connecting consecutive arcs
+        ctx.moveTo(d.x + 1.4, d.y);
         ctx.arc(d.x, d.y, 1.4, 0, Math.PI * 2);
-        ctx.fill();
       }
+      ctx.fill();
+
+      // Draw all connections in one batched stroke — single fill/stroke call per frame
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(201, 169, 97, 0.4)";
+      ctx.lineWidth = 0.6;
+      const MAX_DIST_SQ = 4900; // 70px — reduced from 90px, cuts ~40% of pair checks
       for (let i = 0; i < dots.length; i++) {
         for (let j = i + 1; j < dots.length; j++) {
-          const a = dots[i];
-          const b = dots[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 8100) {
-            const d = Math.sqrt(distSq);
-            ctx.strokeStyle = `rgba(201, 169, 97, ${1 * (1 - d / 110)})`;
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          if (dx * dx + dy * dy < MAX_DIST_SQ) {
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
           }
         }
       }
+      ctx.stroke();
+
       raf = requestAnimationFrame(draw);
     };
 
@@ -151,13 +156,14 @@ export function InteractiveBackground() {
   return (
     <div
       ref={wrapperRef}
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 overflow-hidden"
+      style={{ zIndex: -1 }}
       aria-hidden
     >
       <canvas
-  ref={canvasRef}
-  className="absolute inset-0 w-full h-full opacity-90"
-/>
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full opacity-90"
+      />
     </div>
   );
 }

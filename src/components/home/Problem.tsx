@@ -1,9 +1,9 @@
 
-import wrongAreaImg from "@/assets/Wrong.png";
-import weakDeveloperImg from "@/assets/Weak.png";
-import paymentPlanImg from "@/assets/Poor.png";
-import legalResidencyImg from "@/assets/Legal.png";
-import buying from "@/assets/Buying.png";
+import wrongAreaImg from "@/assets/Wrong.jpg";
+import weakDeveloperImg from "@/assets/Weak.jpg";
+import paymentPlanImg from "@/assets/Poor.jpg";
+import legalResidencyImg from "@/assets/Legal.jpg";
+import buying from "@/assets/Buying.jpg";
 import { useI18n } from "@/i18n/context";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
@@ -29,6 +29,10 @@ export function Problem() {
   <img
     src={c.image}
     alt={c.t}
+    loading="lazy"
+    decoding="async"
+    width={440}
+    height={293}
     className="w-full max-w-[220px] h-32 object-contain"
   />
 </div>

@@ -5,9 +5,9 @@ import hero from "@/assets/hero-dubai.jpg";
 import heroDubaiRTL from "@/assets/hero-dubai-rtl.jpg";
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
-  const isRTL = document.documentElement.dir === "rtl";
+  const isRTL = language === "fa" || language === "ar";
 
   const stats = [
     { icon: Award, label: t("hero.stat1") },
@@ -18,6 +18,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[100svh] flex items-center overflow-hidden">
       <img
+        key={isRTL ? "rtl" : "ltr"}
         src={isRTL ? heroDubaiRTL : hero}
         alt="Dubai skyline at golden hour"
         width={1920}

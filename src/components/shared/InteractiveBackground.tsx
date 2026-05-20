@@ -33,13 +33,13 @@ export function InteractiveBackground() {
 
     const init = () => {
       dots.length = 0;
-      const count = Math.min(140, Math.max(50, Math.floor((w * h) / 12000)));
+      const count = Math.min(90, Math.max(35, Math.floor((w * h) / 18000)));
       for (let i = 0; i < count; i++) {
         dots.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.2,
-          vy: (Math.random() - 0.5) * 0.2,
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: (Math.random() - 0.5) * 0.08,
         });
       }
     };
@@ -83,10 +83,10 @@ export function InteractiveBackground() {
         const dx = d.x - mouse.x;
         const dy = d.y - mouse.y;
         const distSq = dx * dx + dy * dy;
-        if (distSq > 0 && distSq < 19600) {
+        if (distSq > 0 && distSq < 90000) {
           const dist = Math.sqrt(distSq);
-          d.x += (dx / dist) * 0.65;
-          d.y += (dy / dist) * 0.65;
+          d.x += (dx / dist) * 2.8;
+          d.y += (dy / dist) * 2.8;
         }
         ctx.fillStyle = "hsla(32, 100%, 39%, 1.00)";
         ctx.beginPath();
@@ -100,10 +100,10 @@ export function InteractiveBackground() {
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 12100) {
+          if (distSq < 8100) {
             const d = Math.sqrt(distSq);
             ctx.strokeStyle = `rgba(201, 169, 97, ${1 * (1 - d / 110)})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);

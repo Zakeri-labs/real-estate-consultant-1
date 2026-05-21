@@ -6,9 +6,9 @@ import hero from "@/assets/hero-dubai.jpg";
 import heroDubaiRTL from "@/assets/hero-dubai-rtl.jpg";
 
 export function Hero() {
-  const { t, language } = useI18n();
+  const { t, lang } = useI18n();
 
-  const isRTL = language === "fa" || language === "ar";
+  const isRTL = lang === "fa" || lang === "ar";
 
   const stats = [
     { icon: Award, label: t("hero.stat1") },

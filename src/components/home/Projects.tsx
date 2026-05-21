@@ -23,7 +23,18 @@ export function Projects() {
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="text-center mb-10">
           <div className="text-xs uppercase tracking-[0.3em] text-[var(--gold)] mb-3">Curated</div>
-          <h2 className="text-3xl md:text-5xl font-semibold">{t("projects.title")}</h2>
+          <h2
+  className="text-3xl md:text-5xl font-semibold text-white"
+  style={{
+    textShadow: `
+      0 0 12px rgba(201, 169, 97, 0.85),
+      0 0 28px rgba(201, 169, 97, 0.75),
+      0 0 55px rgba(201, 169, 97, 0.55)
+    `
+  }}
+>
+  {t("projects.title")}
+</h2>
           <p className="mt-3 text-white/70 max-w-2xl mx-auto">{t("projects.sub")}</p>
         </div>
         <div className="flex flex-wrap justify-center gap-2 mb-10">

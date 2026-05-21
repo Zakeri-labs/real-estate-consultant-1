@@ -10,7 +10,6 @@ import { Process } from "@/components/home/Process";
 import { Testimonials } from "@/components/home/Testimonials";
 import { FAQ } from "@/components/home/FAQ";
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { InteractiveBackground } from "@/components/shared/InteractiveBackground";
 import { FAQS } from "@/data/faqs";
 
 export const Route = createFileRoute("/")({
@@ -44,7 +43,6 @@ function Home() {
     <>
       <Hero />
       <div className="relative z-10">
-        <InteractiveBackground />
         <div className="relative min-h-[500vh]">
           <Trust />
           <Problem />

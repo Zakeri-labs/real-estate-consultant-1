@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Award, MapPin, Building2, Languages } from "lucide-react";
 import { useI18n } from "@/i18n/context";
+import { InteractiveBackground } from "@/components/shared/InteractiveBackground";
 import hero from "@/assets/hero-dubai.jpg";
 import heroDubaiRTL from "@/assets/hero-dubai-rtl.jpg";
 
@@ -28,6 +29,7 @@ export function Hero() {
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover"
       />
+      <InteractiveBackground />
       <div className="absolute inset-0 bg-gradient-to-b from-[var(--navy)]/55 via-[var(--navy)]/45 to-[var(--navy)]/90" />
       <div className="absolute inset-0 bg-gradient-to-r from-[var(--navy)]/70 via-transparent rtl:from-transparent rtl:to-[var(--navy)]/70" />
 

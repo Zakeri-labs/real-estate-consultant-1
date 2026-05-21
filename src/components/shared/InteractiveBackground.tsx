@@ -156,8 +156,7 @@ export function InteractiveBackground() {
   return (
     <div
       ref={wrapperRef}
-      className="pointer-events-none fixed inset-0 overflow-hidden"
-      style={{ zIndex: -1 }}
+      className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden
     >
       <canvas
